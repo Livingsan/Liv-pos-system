@@ -1,32 +1,28 @@
-# React + TypeScript + Vite
+# LivPOS Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+The web user interface for LivPOS, built with React 19, TypeScript, and Vite.
 
-Currently, two official plugins are available:
+## Setup & Running
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. **Install dependencies:**
+   ```bash
+   npm install
+   ```
 
-## React Compiler
+2. **Configure environment:**
+   Copy `.env.example` to `.env` if custom API URL is needed:
+   ```bash
+   cp .env.example .env
+   ```
+   Default `VITE_API_BASE_URL` is `http://localhost:8080/api`.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+3. **Start development server:**
+   ```bash
+   npm run dev
+   ```
+   Open `http://localhost:5173`.
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+4. **Production build:**
+   ```bash
+   npm run build
+   ```

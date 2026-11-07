@@ -1,193 +1,355 @@
-# SmartPOS - Intelligent Point of Sale & Inventory Management System
+# LivPOS: Intelligent Point of Sale & Inventory Management System
 
-[![Java](https://img.shields.io/badge/Java-21-orange.svg)](https://www.oracle.com/java/)
-[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.x%20%2F%204.x-brightgreen.svg)](https://spring.io/projects/spring-boot)
-[![React](https://img.shields.io/badge/React-18-blue.svg)](https://reactjs.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.x-blue.svg)](https://www.typescriptlang.org/)
-[![MongoDB](https://img.shields.io/badge/MongoDB-Database-green.svg)](https://www.mongodb.com/)
-[![Ollama](https://img.shields.io/badge/Ollama-Mistral--7B-purple.svg)](https://ollama.com/)
-[![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+A full-stack Point of Sale (POS) and Enterprise Inventory Management System built with React, TypeScript, Java Spring Boot, and MongoDB. SmartPOS combines retail operations, multi-branch inventory management, financial analytics, and locally hosted AI demand forecasting through Ollama and Mistral.
 
-A modern, full-stack Point of Sale (POS) and Enterprise Inventory Management System equipped with an on-premise, privacy-first **AI Demand Forecasting Engine** powered by local **Ollama & Mistral-7B**.
+## Preview
+
+![LivPOS Dashboard](docs/images/dashboard%20analytics.png)
+
+> **Note:** LivPOS includes a locally hosted AI demand forecasting engine. Sales and inventory data are processed through Ollama without requiring external cloud AI APIs.
 
 ---
 
-## 🌟 Key Features
+## Features
 
 ### 🛒 Point of Sale & Checkout
-- **Unit & Weight/Volume Products**: Seamless checkout for piece-based goods and fractional weighable items (`Kg`, `Gram`, `Litre`, `ml`).
-- **Dynamic Cart Management**: Real-time tax, discount, total calculation, change computing, and instant digital receipt generation.
-- **Barcode & Code Search**: Fast product discovery via barcode scanner input or live catalog search.
 
-### 🧠 On-Premise AI Demand Prediction
-- **100% Local Neural Inference**: Leverages local **Ollama** running `mistral:latest` (Mistral-7B-Instruct).
-- **Zero Cloud API Costs & Complete Privacy**: Proprietary sales velocities and stock levels never leave your local infrastructure.
-- **Automated Reorder Recommendations**: Categorizes products into `CRITICAL REORDER`, `MODERATE REORDER`, or `HEALTHY` based on 7-day and 30-day historical transaction velocities.
-- **User-Controlled Analysis**: Start and stop real-time inference runs with dedicated execution controls.
+- **Flexible Product Sales:** Support piece-based products and fractional quantities for weight- and volume-based items, including Kg, Gram, Litre, and ml.
+- **Dynamic Cart Management:** Calculate taxes, discounts, totals, and customer change during checkout.
+- **Digital Receipts:** Generate digital receipts for completed transactions.
+- **Barcode & Product Search:** Find products through barcode input or live catalog search.
+
+### 🧠 AI-Powered Demand Forecasting
+
+- **Local AI Inference:** Run demand forecasting through Ollama using the Mistral model.
+- **Privacy-First Processing:** Keep sales and inventory data within the local infrastructure during AI processing.
+- **Automated Reorder Recommendations:** Classify products as `CRITICAL REORDER`, `MODERATE REORDER`, or `HEALTHY`.
+- **Historical Sales Analysis:** Use 7-day and 30-day transaction history to evaluate product demand and stock requirements.
+- **User-Controlled Analysis:** Start and stop forecasting runs through dedicated execution controls.
 
 ### 📦 Inventory & Multi-Branch Management
-- **Centralized Product Catalog**: Manage SKUs, barcodes, cost prices, selling prices, minimum stock buffers, and supplier links.
-- **Multi-Branch Stock Allocation**: Track and manage stock quantities across individual store branches (`Colombo`, `Negombo`, `Kandy`, etc.).
-- **Inter-Branch Stock Transfers**: Track inventory movement from warehouse to retail branches.
 
-### 👥 CRM & Customer Loyalty
-- **Customer Profiles**: Record customer contact details, order frequency, total spending, and accumulated loyalty points.
-- **Automated Loyalty Points**: Reward repeat customers directly during checkout.
+- **Centralized Product Catalog:** Manage SKUs, barcodes, cost prices, selling prices, minimum stock levels, and supplier information.
+- **Multi-Branch Stock Allocation:** Track inventory quantities across individual store branches.
+- **Inter-Branch Stock Transfers:** Manage inventory movement between warehouses and retail branches.
+- **Stock Monitoring:** Maintain visibility into product availability and replenishment requirements.
+
+### 👥 Customer Relationship Management
+
+- **Customer Profiles:** Maintain customer contact details, purchase frequency, total spending, and loyalty points.
+- **Customer Lookup:** Access customer information during checkout.
+- **Loyalty Rewards:** Automatically award loyalty points during eligible transactions.
 
 ### 📊 Financial Reporting & Analytics
-- **Sales Analytics**: 7-day and 30-day revenue trends, best-selling items, and profit margin analysis.
-- **Expense Tracking**: Manage operational expenditures (Rent, Electricity, Maintenance, Salaries).
-- **Refunds & Returns**: Process customer returns with reason codes and automated inventory adjustments.
-- **Purchase Orders (PO)**: Manage supplier replenishment orders and track delivery statuses.
+
+- **Sales Analytics:** Monitor 7-day and 30-day revenue trends, best-selling products, and profit margins.
+- **Expense Management:** Record operational expenses such as rent, electricity, maintenance, and salaries.
+- **Refunds & Returns:** Process returns with reason codes and corresponding inventory adjustments.
+- **Purchase Orders:** Manage supplier replenishment orders and track delivery statuses.
 
 ### 🔐 Security & Access Control
-- **Stateless JWT Authentication**: Secure, token-based user sessions with configurable expiration.
-- **Role-Based Access Control (RBAC)**: Enforced permission boundaries for `ROLE_ADMIN`, `ROLE_MANAGER`, and `ROLE_CASHIER`.
-- **BCrypt Password Hashing**: Industry-standard cryptographic credential storage.
-- **Configurable CORS**: Dynamic cross-origin configuration for multi-environment deployments.
+
+- **JWT Authentication:** Secure application sessions using signed JSON Web Tokens.
+- **Role-Based Access Control:** Apply permissions for `ROLE_ADMIN`, `ROLE_MANAGER`, and `ROLE_CASHIER`.
+- **BCrypt Password Hashing:** Protect stored user credentials using BCrypt.
+- **Configurable CORS:** Manage allowed frontend origins across development and deployment environments.
 
 ---
 
-## 🛠 Tech Stack
+## Screenshots
 
-| Layer | Technologies |
-| :--- | :--- |
-| **Frontend** | React 18, TypeScript, Vite, React Router v7, Axios, Lucide Icons, Modern Glassmorphism CSS |
-| **Backend** | Java 21, Spring Boot, Spring Security, Spring Data MongoDB, JJWT, Maven, Lombok |
-| **Database** | MongoDB (Local or Atlas) |
-| **AI / Machine Learning** | Ollama, Mistral 7B Instruct (`mistral:latest`) |
+### Dashboard & Analytics
+
+![LivPOS Dashboard Analytics](docs/images/dashboard%20analytics.png)
+
+### Accounting & Financial Management
+
+![LivPOS Accounting Financials](docs/images/accounting%20financials.png)
+
+### Point of Sale & Checkout
+
+![LivPOS Checkout](docs/images/checkout.png)
+
+### Inventory Management
+
+![LivPOS Inventory Management](docs/images/inventory%20management.png)
+
+### Main Dashboard Overview
+
+![LivPOS Main Dashboard Overview](docs/images/dashboard.png)
+
+### System Interface & POS Overview
+
+![LivPOS System Interface & POS Overview](docs/images/Screenshot1.png)
 
 ---
 
-## 📋 Prerequisites
+## Tech Stack
 
-Ensure you have the following installed on your machine:
-
-1. **Java JDK 21+**: [Download Java](https://www.oracle.com/java/technologies/downloads/)
-2. **Node.js 18+ & npm**: [Download Node.js](https://nodejs.org/)
-3. **MongoDB Community Server 6+**: [Download MongoDB](https://www.mongodb.com/try/download/community)
-4. **Ollama**: [Download Ollama](https://ollama.com/) (Required for local AI demand forecasting)
+| Layer | Technology |
+|---|---|
+| **Frontend** | React 18, TypeScript, Vite |
+| **Frontend Routing & API** | React Router v7, Axios |
+| **UI & Icons** | Lucide Icons, Custom Glassmorphism CSS |
+| **Backend** | Java 21+, Spring Boot |
+| **Security** | Spring Security, JWT, BCrypt |
+| **Data Access** | Spring Data MongoDB |
+| **Database** | MongoDB |
+| **AI Runtime & Model** | Ollama, Mistral 7B Instruct (`mistral:latest`) |
+| **Build & Dependency Management** | Maven, npm |
 
 ---
 
-## 🚀 Quick Start Guide
+## Architecture
 
-### 1. Clone the Repository
-```bash
-git clone https://github.com/your-username/smartpos.git
-cd smartpos
+LivPOS follows a **full-stack client-server architecture** with a React frontend, Spring Boot REST API, MongoDB persistence, and a locally hosted AI inference service.
+
+```text
+┌──────────────────────────────────────────────┐
+│               BROWSER                       │
+│             React + TypeScript              │
+│                                              │
+│  POS | Inventory | Customers | Reports      │
+│  Accounting | User Management | Analytics   │
+└──────────────────────┬───────────────────────┘
+                       │
+                 Axios REST API
+                       │
+                       ▼
+┌──────────────────────────────────────────────┐
+│             SPRING BOOT BACKEND              │
+│                                              │
+│  REST Controllers                            │
+│       ↓                                      │
+│  Business Services                           │
+│       ↓                                      │
+│  Spring Security & JWT                       │
+│       ↓                                      │
+│  Spring Data MongoDB                         │
+└──────────────────────┬───────────────────────┘
+                       │
+                       ▼
+┌──────────────────────────────────────────────┐
+│                  MONGODB                     │
+│                                              │
+│  Products | Users | Orders | Inventory       │
+│  Customers | Expenses | Purchase Orders      │
+└──────────────────────────────────────────────┘
+
+                       │
+                       ▼
+┌──────────────────────────────────────────────┐
+│             LOCAL AI SERVICE                 │
+│                                              │
+│               Ollama                         │
+│             Mistral 7B                       │
+│                                              │
+│       AI Demand Forecasting                  │
+│       Stock Reorder Recommendations          │
+└──────────────────────────────────────────────┘
 ```
 
-### 2. Configure Environment Variables
-Copy `.env.example` to create your local `.env` files:
+---
+
+## Getting Started
+
+### Prerequisites
+
+Install the following software before running the application:
+
+- [Java JDK 21+](https://www.oracle.com/java/technologies/downloads/)
+- [Node.js 18+](https://nodejs.org/) and npm
+- [MongoDB Community Server 6+](https://www.mongodb.com/try/download/community)
+- [Ollama](https://ollama.com/) (required for AI demand forecasting)
+
+---
+
+### Installation
+
+**1. Clone the Repository**
 
 ```bash
-# Root / Backend environment template
-cp .env.example backend/.env
-
-# Frontend environment template
-cp frontend/.env.example frontend/.env
+git clone https://github.com/Livingsan/Liv-pos-system.git
+cd Liv-pos-system
 ```
 
----
+**2. Configure Environment Variables**
 
-### 3. Setup & Start Local AI (Ollama)
+The environment templates are references; Spring Boot does not load `.env` files automatically.
+Set the required backend variables in the terminal that starts the backend. Generate a unique
+Base64-encoded JWT secret (at least 32 bytes) and set `SEED_DEMO_DATA=true` only when you want
+sample users and inventory in a local development database.
 
-1. Start the Ollama server:
-   ```bash
-   ollama serve
-   ```
-2. In a separate terminal, pull the Mistral model:
-   ```bash
-   ollama pull mistral:latest
-   ```
+Windows PowerShell:
 
----
+```powershell
+$rng = [Security.Cryptography.RandomNumberGenerator]::Create()
+$bytes = New-Object byte[] 32
+$rng.GetBytes($bytes)
+$env:JWT_SECRET = [Convert]::ToBase64String($bytes)
+$rng.Dispose()
+$env:SEED_DEMO_DATA = "false"
+```
 
-### 4. Start the Backend (Spring Boot)
+macOS / Linux:
 
-1. Ensure MongoDB service is running locally (`mongodb://localhost:27017`).
-2. Navigate to the `backend` folder and run:
-   ```bash
-   cd backend
-   ./mvnw spring-boot:run
-   ```
-   *(On Windows PowerShell: `.\mvnw.cmd spring-boot:run`)*
+```bash
+export JWT_SECRET="$(openssl rand -base64 32)"
+export SEED_DEMO_DATA=false
+```
 
-The backend will automatically seed initial demo data and launch on **http://localhost:8080**.
+Set any other backend variables (for example `MONGODB_URI`) in the same process environment
+when you need to override the documented defaults. For the frontend, copy `frontend/.env.example`
+to `frontend/.env` only if you need to override the API URL; Vite loads that file.
 
----
+> Keep actual `.env` files private. Never commit database credentials, JWT secrets, or other sensitive configuration values.
 
-### 5. Start the Frontend (Vite + React)
+**3. Set Up the Local AI Service**
 
-1. Open a new terminal and navigate to `frontend`:
-   ```bash
-   cd frontend
-   npm install
-   npm run dev
-   ```
-2. Open your browser and navigate to **http://localhost:5173**.
+Start the Ollama service:
 
----
+```bash
+ollama serve
+```
 
-## 🔑 Default Development Credentials
+In another terminal, download the required model:
 
-Upon first startup, `DatabaseSeeder` populates sample accounts for testing:
+```bash
+ollama pull mistral:latest
+```
 
-| Role | Email | Password | Permissions |
-| :--- | :--- | :--- | :--- |
-| **Administrator** | `admin@smartpos.com` | `admin123` | Full access to all modules, AI predictions, and user management |
-| **Store Manager** | `manager@smartpos.com` | `manager123` | Inventory, reports, purchase orders, expenses, customer CRM |
-| **Cashier** | `cashier@smartpos.com` | `cashier123` | POS checkout, order processing, and customer lookup |
+**4. Start the Backend**
 
-> ⚠️ **IMPORTANT**: Change these passwords immediately in production environments via the User Management interface or database configuration.
+Make sure MongoDB is running locally.
 
----
+Navigate to the backend directory:
 
-## ⚙️ Environment Variables
-
-| Variable | Default Value | Description |
-| :--- | :--- | :--- |
-| `PORT` | `8080` | Backend HTTP server port |
-| `MONGODB_URI` | `mongodb://localhost:27017/smartpos` | MongoDB connection URI |
-| `MONGODB_DATABASE` | `smartpos` | Active MongoDB database name |
-| `JWT_SECRET` | *(Required - No default)* | Cryptographically secure key used for signing JWT tokens (min. 256 bits / 32 characters) |
-| `JWT_EXPIRATION_MS` | `86400000` (24 Hours) | JWT token validity duration in milliseconds |
-| `OLLAMA_URL` | `http://localhost:11434` | Local Ollama REST API endpoint |
-| `OLLAMA_MODEL` | `mistral:latest` | Local LLM model tag |
-| `OLLAMA_TIMEOUT_MS` | `600000` (10 Minutes) | Inference timeout for CPU/GPU model processing |
-| `CORS_ALLOWED_ORIGINS`| `http://localhost:5173,http://localhost:3000` | Allowed cross-origin frontend URLs |
-| `VITE_API_BASE_URL` | `http://localhost:8080/api` | Frontend API client base URL |
-
----
-
-## 🔒 Security Best Practices for Production
-
-1. **JWT Secret**: Always set a strong, cryptographically random `JWT_SECRET` environment variable (e.g., generated with `openssl rand -base64 32`).
-2. **MongoDB Authentication**: Use authenticated connection strings with proper access control when connecting to production MongoDB instances:
-   `mongodb://<username>:<password>@<host>:<port>/smartpos?authSource=admin`
-3. **CORS Restrictions**: Limit `CORS_ALLOWED_ORIGINS` strictly to your production domain(s).
-4. **Environment Isolation**: Never commit `.env` files containing real production credentials.
-
----
-
-## 🧪 Testing & Building
-
-### Backend Compilation & Tests
 ```bash
 cd backend
+```
+
+Run the Spring Boot application using the Maven Wrapper:
+
+Windows PowerShell:
+
+```powershell
+.\mvnw.cmd spring-boot:run
+```
+
+macOS / Linux:
+
+```bash
+./mvnw spring-boot:run
+```
+
+The backend runs on:
+
+`http://localhost:8080`
+
+**5. Start the Frontend**
+
+Open another terminal:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open the application in your browser:
+
+**Frontend:** `http://localhost:5173`
+
+---
+
+## Default Development Credentials
+
+When enabled (`SEED_DEMO_DATA=true`), the `DatabaseSeeder` initializes the following sample accounts for local development and testing:
+
+| Role | Email | Password |
+|---|---|---|
+| **Administrator** | `admin@smartpos.com` | `admin123` |
+| **Store Manager** | `manager@smartpos.com` | `manager123` |
+| **Cashier** | `cashier@smartpos.com` | `cashier123` |
+
+**Access permissions:**
+
+- **Administrator:** Access to all modules, AI predictions, and user management.
+- **Store Manager:** Inventory, reports, purchase orders, expenses, and customer management.
+- **Cashier:** POS checkout, order processing, and customer lookup.
+
+> **Production Security:** Demo seeding is disabled by default (`smartpos.seed-demo-data=false`). In production, create administrative users through secure provisioning and never enable demo accounts. Existing account passwords are protected and never overwritten.
+
+---
+
+## Environment Configuration
+
+The following environment variables are used to configure the application.
+
+| Variable | Default / Example | Description |
+|---|---|---|
+| `PORT` | `8080` | Backend HTTP server port |
+| `MONGODB_URI` | `mongodb://localhost:27017/smartpos` | MongoDB connection URI |
+| `MONGODB_DATABASE` | `smartpos` | Active database name |
+| `JWT_SECRET` | Required (Base64-encoded, min 256 bits) | Secret key used to sign JWT tokens |
+| `JWT_EXPIRATION_MS` | `86400000` | JWT validity duration in milliseconds |
+| `OLLAMA_URL` | `http://localhost:11434` | Local Ollama API endpoint |
+| `OLLAMA_MODEL` | `mistral:latest` | AI model identifier |
+| `OLLAMA_TIMEOUT_MS` | `600000` | AI inference timeout in milliseconds |
+| `CORS_ALLOWED_ORIGINS` | `http://localhost:5173,http://localhost:3000` | Allowed frontend origins |
+| `SEED_DEMO_DATA` | `false` (in production) / `true` (in local `.env`) | Enables/disables automatic demo seeding on startup |
+| `VITE_API_BASE_URL` | `http://localhost:8080/api` | Frontend API base URL |
+
+---
+
+## Testing & Building
+
+### Backend Compilation & Tests
+
+Run the following commands from the backend directory:
+
+```bash
 ./mvnw clean test
 ./mvnw clean package
 ```
 
-### Frontend Typecheck & Production Build
+On Windows PowerShell:
+
+```powershell
+.\mvnw.cmd clean test
+.\mvnw.cmd clean package
+```
+
+### Frontend Production Build
+
+Run from the frontend directory:
+
 ```bash
-cd frontend
 npm run build
 ```
-Production assets are generated in `frontend/dist/`.
+
+The production frontend assets are generated in:
+
+`frontend/dist/`
 
 ---
 
-## 📄 License
-This project is open-source and available under the [MIT License](LICENSE).
+## Security Best Practices
+
+- **JWT Secret:** Use a strong, Base64-encoded random secret (minimum 256 bits) for JWT signing (`openssl rand -base64 32`).
+- **MongoDB Authentication:** Configure authenticated database access when using a production MongoDB instance.
+- **CORS Restrictions:** Allow only trusted frontend origins in `CORS_ALLOWED_ORIGINS`.
+- **Environment Isolation:** Keep sensitive configuration in environment variables and exclude local `.env` files from version control.
+- **Default Credentials:** Replace development account passwords before production use.
+
+---
+
+## License & Disclaimer
+
+This project is developed for **learning, development, and demonstration purposes**.
+
+---
+
+## Author
+
+**Livingsan**

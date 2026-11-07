@@ -152,3 +152,5 @@ $RECYCLE.BIN/
 *.temp
 *.bak
 *.orig
+screenshots/
+*/screenshots/

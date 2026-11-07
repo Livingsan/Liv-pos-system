@@ -9,7 +9,6 @@ import org.springframework.web.bind.annotation.*;
 import java.time.LocalDateTime;
 import java.util.List;
 
-@CrossOrigin(origins = "*", maxAge = 3600)
 @RestController
 @RequestMapping("/api/online-orders")
 public class OnlineOrderController {
@@ -26,6 +25,7 @@ public class OnlineOrderController {
     }
 
     @PostMapping
+    @PreAuthorize("hasRole('ADMIN') or hasRole('MANAGER') or hasRole('CASHIER')")
     public ResponseEntity<OnlineOrder> create(@RequestBody OnlineOrder order) {
         order.setOrderNumber("ORD-" + (System.currentTimeMillis() % 1000000));
         order.setStatus("PENDING");

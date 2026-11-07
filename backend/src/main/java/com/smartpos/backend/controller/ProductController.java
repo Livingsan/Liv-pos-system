@@ -11,7 +11,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
 
-@CrossOrigin(origins = "*", maxAge = 3600)
 @RestController
 @RequestMapping("/api/products")
 public class ProductController {
@@ -22,11 +21,13 @@ public class ProductController {
     }
 
     @GetMapping
+    @PreAuthorize("hasRole('ADMIN') or hasRole('MANAGER') or hasRole('CASHIER')")
     public List<Product> getAllProducts() {
         return productRepository.findAll();
     }
 
     @GetMapping("/barcode/{barcode}")
+    @PreAuthorize("hasRole('ADMIN') or hasRole('MANAGER') or hasRole('CASHIER')")
     public ResponseEntity<Product> getProductByBarcode(@PathVariable String barcode) {
         List<Product> products = productRepository.findByBarcode(barcode);
         if (!products.isEmpty()) {

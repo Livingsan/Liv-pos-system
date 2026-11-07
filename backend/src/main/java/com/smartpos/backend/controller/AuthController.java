@@ -14,9 +14,9 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
-@CrossOrigin(origins = "*", maxAge = 3600)
 @RestController
 @RequestMapping("/api/auth")
 public class AuthController {
@@ -36,9 +36,7 @@ public class AuthController {
             authentication = authenticationManager.authenticate(
                     new UsernamePasswordAuthenticationToken(cleanEmail, loginRequest.getPassword()));
         } catch (Exception ex) {
-            System.err.println("Auth failure for " + cleanEmail + ": " + ex.getClass().getName() + " - " + ex.getMessage());
-            ex.printStackTrace();
-            return ResponseEntity.status(401).body(java.util.Map.of("message", "Invalid email or password: " + ex.getMessage()));
+            return ResponseEntity.status(401).body(Map.of("message", "Invalid email or password"));
         }
 
         SecurityContextHolder.getContext().setAuthentication(authentication);

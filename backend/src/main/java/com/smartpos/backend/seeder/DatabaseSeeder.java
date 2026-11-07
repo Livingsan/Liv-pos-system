@@ -2,6 +2,7 @@ package com.smartpos.backend.seeder;
 
 import com.smartpos.backend.model.*;
 import com.smartpos.backend.repository.*;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
@@ -12,6 +13,9 @@ import java.util.*;
 
 @Component
 public class DatabaseSeeder implements CommandLineRunner {
+
+    @Value("${smartpos.seed-demo-data:false}")
+    private boolean seedDemoData;
 
     private final UserRepository userRepository;
     private final ProductRepository productRepository;
@@ -57,6 +61,12 @@ public class DatabaseSeeder implements CommandLineRunner {
 
     @Override
     public void run(String... args) {
+        if (!seedDemoData) {
+            System.out.println("🔒 Demo data seeding is disabled (smartpos.seed-demo-data=false). Ready for production.");
+            return;
+        }
+
+        System.out.println("🌱 Demo data seeding is enabled (smartpos.seed-demo-data=true). Seeding development data...");
         seedUsers();
         Map<String, Category> categories = seedCategories();
         Map<String, Branch> branches = seedBranches();
@@ -79,7 +89,10 @@ public class DatabaseSeeder implements CommandLineRunner {
     }
 
     private void saveUser(String name, String email, String password, Role role) {
-        User user = userRepository.findByEmail(email).orElse(new User());
+        if (userRepository.findByEmail(email).isPresent()) {
+            return;
+        }
+        User user = new User();
         user.setName(name);
         user.setEmail(email);
         user.setPassword(passwordEncoder.encode(password));
